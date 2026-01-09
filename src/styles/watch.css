@@ -1,0 +1,39 @@
+.watch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.watch-card {
+  background: var(--white-soft);
+  border-radius: 24px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.watch-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 45px rgba(165, 119, 86, 0.15);
+}
+
+.watch-card h4 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  color: var(--brown);
+  font-size: 1.1rem;
+}
+
+.watch-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--taupe);
+  margin-bottom: 1rem;
+}
+
+.watch-card a {
+  font-size: 0.85rem;
+  color: var(--brown);
+  text-decoration: underline;
+}

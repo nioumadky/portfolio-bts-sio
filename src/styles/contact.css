@@ -1,0 +1,93 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+/* INFOS */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--white-soft);
+  padding: 1.2rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(165, 119, 86, 0.08);
+}
+
+.contact-item svg {
+  font-size: 1.5rem;
+  color: var(--brown);
+}
+
+.contact-item span,
+.contact-item a {
+  color: var(--taupe);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+/* FORMULAIRE */
+.contact-form {
+  background: var(--white-soft);
+  padding: 2.5rem;
+  border-radius: 28px;
+  box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
+}
+
+.contact-form h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--brown);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.2rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-form button {
+  background: var(--brown);
+  color: white;
+  border: none;
+  padding: 0.8rem 2.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: var(--pink-nude);
+  color: var(--brown);
+}
+
+.contact-icon.linkedin {
+  color: #0a66c2; /* LinkedIn */
+}
+
+.contact-icon.github {
+  color: #181717; /* GitHub */
+}
+
+.contact-item:hover svg {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}

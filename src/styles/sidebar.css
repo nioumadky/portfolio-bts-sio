@@ -1,0 +1,129 @@
+/* ========================= */
+/* SIDEBAR CONTAINER         */
+/* ========================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: #ddb291;
+  padding: 2.5rem 2rem;
+  box-shadow: 10px 0 30px rgba(165, 119, 86, 0.12);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+/* ========================= */
+/* PROFIL (PHOTO + NOM)     */
+/* ========================= */
+
+.sidebar-profile {
+  text-align: center;
+  margin-bottom: 3.5rem; /* respiration */
+}
+
+.sidebar-profile img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 20px 40px rgba(165, 119, 86, 0.3);
+}
+
+.sidebar-profile h2 {
+  font-size: 1.05rem;
+  color: var(--brown);
+  font-weight: 500;
+}
+
+/* ========================= */
+/* NAVIGATION                */
+/* ========================= */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem; /* PLUS AÉRÉ */
+}
+.sidebar-nav a {
+  position: relative;
+  font-size: 0.95rem;
+  color: var(--taupe);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Hover */
+.sidebar-nav a:hover {
+  color: var(--brown);
+}
+
+/* Underline animé (reprend le style navbar) */
+.sidebar-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: var(--pink-nude);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.sidebar-nav a:hover::after {
+  width: 100%;
+}
+
+/* Lien actif */
+.sidebar-nav a.active {
+  color: var(--brown);
+}
+
+.sidebar-nav a.active::after {
+  width: 100%;
+}
+
+.sidebar-name {
+  position: relative;
+  font-size: 2rem;
+  color: var(--brown);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* HALO SOUS LE NOM */
+.sidebar-name::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px; /* PLUS BAS */
+  transform: translateX(-50%);
+  width: 85%; /* PLUS LARGE */
+  height: 14px; /* PLUS ÉPAIS */
+  border-radius: 999px;
+  background: rgba(255, 148, 81, 0.9); /* PLUS CONTRASTÉ */
+  filter: blur(14px);
+  opacity: 0.9;
+  animation: namePulse 4.5s ease-in-out infinite;
+}
+
+/* ANIMATION PULSE */
+@keyframes namePulse {
+  0% {
+    transform: translateX(-50%) scaleX(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scaleX(0.9);
+    opacity: 0.7;
+  }
+}

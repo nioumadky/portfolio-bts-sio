@@ -1,0 +1,80 @@
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.certification-card {
+  background: var(--white-soft);
+  border-radius: 28px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certification-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 45px rgba(165, 119, 86, 0.15);
+}
+
+.certification-image {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+}
+
+.certification-card h4 {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: var(--brown);
+}
+
+.certification-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--taupe);
+}
+
+/* OVERLAY */
+.certification-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* IMAGE AGRANDIE */
+.certification-modal img {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 16px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  background: white;
+}
+
+/* BOUTON FERMER */
+.certification-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

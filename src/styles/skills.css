@@ -1,0 +1,140 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.skill-card {
+  background: var(--white-soft);
+  border-radius: 24px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 45px rgba(165, 119, 86, 0.15);
+}
+
+.skill-icon {
+  font-size: 2.2rem;
+  color: var(--brown);
+}
+
+.skill-name {
+  font-size: 1rem;
+  color: var(--taupe);
+}
+
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.soft-skill-card {
+  background: var(--white-soft);
+  border-radius: 24px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
+}
+
+.soft-skill-card h4 {
+  margin: 0 0 0.6rem 0;
+  color: var(--brown);
+  font-size: 1.05rem;
+}
+
+.soft-skill-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--taupe);
+}
+
+.tech-domains {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.tech-domain-card {
+  background: var(--white-soft);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
+}
+
+.tech-domain-card h4 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--brown);
+  font-size: 1.2rem;
+}
+
+.tech-domain-card ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.tech-domain-card li {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--taupe);
+}
+
+.skills-divider {
+  margin: 4rem 0 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.skills-divider::before,
+.skills-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(165, 119, 86, 0.35),
+    transparent
+  );
+}
+
+.skill-icon.html {
+  color: #e34f26;
+}
+.skill-icon.css {
+  color: #1572b6;
+}
+.skill-icon.js {
+  color: #f7df1e;
+}
+.skill-icon.react {
+  color: #61dafb;
+}
+.skill-icon.php {
+  color: #777bb4;
+}
+.skill-icon.python {
+  color: #3776ab;
+}
+.skill-icon.mysql {
+  color: #4479a1;
+}
+.skill-icon.git {
+  color: #f05032;
+}
+.skill-icon.github {
+  color: #181717;
+}

@@ -1,0 +1,51 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.project-card {
+  background: var(--white-soft);
+  border-radius: 28px;
+  padding: 2.5rem;
+  box-shadow: 0 18px 35px rgba(165, 119, 86, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(165, 119, 86, 0.15);
+}
+
+.project-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--brown);
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.project-meta {
+  font-size: 0.85rem;
+  color: var(--taupe);
+  margin-bottom: 1rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.project-tag {
+  background: var(--pink-nude);
+  color: var(--brown);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}

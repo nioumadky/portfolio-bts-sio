@@ -1,0 +1,95 @@
+/* ========================= */
+/* HERO CONTAINER            */
+/* ========================= */
+
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 6rem;
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+/* ========================= */
+/* TEXTE                     */
+/* ========================= */
+
+.hero-text {
+  max-width: 560px;
+  text-align: center;
+  animation: heroReveal 1.2s ease-out both;
+}
+
+/* NOM */
+.hero-text h1 {
+  font-size: 3.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--brown);
+}
+
+/* ========================= */
+/* BIENVENUE (PLUS IMPOSANT) */
+/* ========================= */
+
+.hero-welcome {
+  display: block;
+  font-size: 1.6rem; /* PLUS IMPOSANT */
+  font-weight: 500;
+  font-style: italic;
+  margin: 0.6rem 0 0;
+  color: var(--taupe);
+  position: relative;
+  animation: welcomeGlow 3.5s ease-in-out infinite;
+}
+
+/* LIGNE LUMINEUSE SOUS "BIENVENUE" */
+.hero-welcome::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 148, 81, 0),
+    rgba(255, 148, 81, 0.8),
+    rgba(255, 148, 81, 0)
+  );
+  filter: blur(1px);
+}
+
+/* ========================= */
+/* ANIMATIONS WOW MAIS DOUCE */
+/* ========================= */
+
+/* Apparition globale */
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Glow pulsé du "Bienvenue" */
+@keyframes welcomeGlow {
+  0% {
+    text-shadow: 0 0 6px rgba(255, 148, 81, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(255, 148, 81, 0.6),
+      0 0 32px rgba(255, 148, 81, 0.4);
+  }
+  100% {
+    text-shadow: 0 0 6px rgba(255, 148, 81, 0.25);
+  }
+}
