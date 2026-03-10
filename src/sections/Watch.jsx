@@ -116,15 +116,6 @@ export default function Watch() {
       {/* BOUTONS VEILLE */}
       <div className="buttons-group">
         <a
-          href="/veille-technologique.xlsx"
-          className="button-primary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          📊 Tableau de veille (Excel)
-        </a>
-
-        <a
           href="/veille_usurpation.pdf"
           className="button-secondary"
           target="_blank"

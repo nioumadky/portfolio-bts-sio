@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Section from "../components/Section";
 import {
   FaHtml5,
@@ -11,14 +12,15 @@ import {
 } from "react-icons/fa";
 import { SiMysql } from "react-icons/si";
 
+import tableauSyntheseImg from "../assets/tableau-synthese.png";
+
 export default function Skills() {
+  const [selectedImage, setSelectedImage] = useState(null);
+
   return (
     <Section id="competences">
       <h2>Compétences</h2>
 
-      {/* ===================== */}
-      {/* COMPÉTENCES TECHNIQUES */}
-      {/* ===================== */}
       <h3>Langages & technologies</h3>
 
       <div className="skills-grid">
@@ -70,9 +72,6 @@ export default function Skills() {
 
       <div className="skills-divider"></div>
 
-      {/* =========================== */}
-      {/* COMPÉTENCES PROFESSIONNELLES */}
-      {/* =========================== */}
       <h3>Compétences professionnelles</h3>
 
       <div className="soft-skills-grid">
@@ -111,9 +110,6 @@ export default function Skills() {
 
       <div className="skills-divider"></div>
 
-      {/* ================================= */}
-      {/* SYSTÈMES – RÉSEAUX – CYBERSÉCURITÉ */}
-      {/* ================================= */}
       <h3>Systèmes, réseaux et cybersécurité</h3>
 
       <div className="tech-domains">
@@ -151,28 +147,43 @@ export default function Skills() {
 
       <div className="skills-divider"></div>
 
-      {/* ===================== */}
-      {/* TABLEAU DE SYNTHÈSE   */}
-      {/* ===================== */}
-      <div className="buttons-group">
-        <a
-          href="/tableau-synthese.pdf"
-          className="button-primary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          📄 Tableau de synthèse (PDF)
-        </a>
+      <h3>Tableau de synthèse</h3>
 
-        <a
-          href="/tableau-synthese.xlsx"
-          className="button-secondary"
-          target="_blank"
-          rel="noopener noreferrer"
+      <div className="synthese-wrapper">
+        <div
+          className="synthese-card"
+          onClick={() => setSelectedImage(tableauSyntheseImg)}
         >
-          📊 Tableau de synthèse (Excel)
-        </a>
+          <img
+            src={tableauSyntheseImg}
+            alt="Aperçu du tableau de synthèse"
+            className="synthese-image"
+          />
+          <h4>Tableau de synthèse BTS SIO</h4>
+          <p>Cliquez pour agrandir l’aperçu</p>
+        </div>
+
+        <div className="buttons-group">
+          <a
+            href="/niouma-diakhaby-tableau-synthese.pdf"
+            className="button-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📄 Ouvrir le PDF
+          </a>
+        </div>
       </div>
+
+      {selectedImage && (
+        <div
+          className="certification-modal"
+          onClick={() => setSelectedImage(null)}
+        >
+          <span className="certification-close">&times;</span>
+          <img src={selectedImage} alt="Tableau de synthèse agrandi" />
+        </div>
+      )}
     </Section>
   );
 }

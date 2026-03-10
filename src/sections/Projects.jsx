@@ -8,7 +8,7 @@ export default function Projects() {
 
       <div className="projects-grid">
         <ProjectCard
-          title="Application d’inscription – SOS Casamance"
+          title="Stage 1ère année – SOS Casamance"
           context="Stage de 1re année · Mai – Juillet 2025"
           description="Développement d’une application desktop permettant la gestion des inscriptions des apprenants aux cours de français. L’application a été pensée pour être gratuite, simple d’utilisation et facilement déployable au sein de l’association."
           tech={["Python", "Tkinter", "Google Sheets", "Inno Setup"]}
