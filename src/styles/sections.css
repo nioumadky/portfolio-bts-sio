@@ -107,17 +107,46 @@
   padding: 0 6px;
   border-radius: 8px;
   background: rgba(239, 198, 173, 0.2);
-  box-shadow: 0 0 12px rgba(255, 148, 81, 0.55),
+  box-shadow:
+    0 0 12px rgba(255, 148, 81, 0.55),
     0 0 28px rgba(255, 148, 81, 0.55);
 }
 .glow,
 .glow-name {
-  transition: box-shadow 0.3s ease, background 0.3s ease;
+  transition:
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .glow:hover,
 .glow-name:hover {
   background: rgba(239, 198, 173, 0.3);
-  box-shadow: 0 0 16px rgba(255, 148, 81, 0.75),
+  box-shadow:
+    0 0 16px rgba(255, 148, 81, 0.75),
     0 0 36px rgba(255, 148, 81, 0.65);
+}
+
+@media (max-width: 640px) {
+  .section {
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .section-card {
+    padding: 2rem 1.3rem;
+    border-radius: 22px;
+  }
+
+  .section-card h2 {
+    font-size: 1.8rem;
+  }
+
+  .section-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .section-card p,
+  .section-card li {
+    font-size: 0.95rem;
+  }
 }

@@ -31,3 +31,16 @@ a {
 .main-content {
   margin-left: 260px;
 }
+
+@media (max-width: 640px) {
+  .buttons-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button-primary,
+  .button-secondary {
+    text-align: center;
+    width: 100%;
+  }
+}
