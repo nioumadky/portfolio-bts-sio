@@ -10,7 +10,9 @@
   border-radius: 28px;
   padding: 2.5rem;
   box-shadow: 0 18px 35px rgba(165, 119, 86, 0.08);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 .project-card:hover {
@@ -48,4 +50,15 @@
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 0.75rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.project-report {
+  margin-top: 2rem; /* espace entre les technos et le bouton */
 }

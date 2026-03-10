@@ -10,7 +10,9 @@
   border-radius: 24px;
   padding: 2rem 2.5rem;
   box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .watch-card:hover {
@@ -36,4 +38,14 @@
   font-size: 0.85rem;
   color: var(--brown);
   text-decoration: underline;
+}
+.watch-problem {
+  font-size: 1.15rem;
+  margin: 2rem 0;
+  color: var(--brown);
+}
+
+.watch-text {
+  text-align: justify;
+  line-height: 1.8;
 }

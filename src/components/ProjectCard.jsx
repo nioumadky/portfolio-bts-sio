@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
 
-export default function ProjectCard({ title, context, description, tech }) {
+export default function ProjectCard({
+  title,
+  context,
+  description,
+  tech,
+  report,
+}) {
   return (
     <motion.div
       className="project-card"
@@ -20,6 +26,20 @@ export default function ProjectCard({ title, context, description, tech }) {
           </span>
         ))}
       </div>
+
+      {/* BOUTON RAPPORT */}
+      {report && (
+        <div className="project-report">
+          <a
+            href={report}
+            className="button-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📄 Télécharger le rapport
+          </a>
+        </div>
+      )}
     </motion.div>
   );
 }
