@@ -25,9 +25,17 @@ export default function ProjectCard({
     const handleKey = (e) => {
       if (!openImage) return;
 
-      if (e.key === "ArrowRight") nextImage();
-      if (e.key === "ArrowLeft") prevImage();
-      if (e.key === "Escape") setOpenImage(false);
+      if (e.key === "ArrowRight") {
+        setCurrent((prev) => (prev + 1) % images.length);
+      }
+
+      if (e.key === "ArrowLeft") {
+        setCurrent((prev) => (prev - 1 + images.length) % images.length);
+      }
+
+      if (e.key === "Escape") {
+        setOpenImage(false);
+      }
     };
 
     window.addEventListener("keydown", handleKey);
@@ -40,7 +48,7 @@ export default function ProjectCard({
       window.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "auto";
     };
-  }, [openImage]);
+  }, [openImage, images.length]);
 
   return (
     <>
