@@ -12,7 +12,9 @@ const sections = [
 
 export default function Navbar() {
   const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
+  // Détection de la section visible
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -22,33 +24,88 @@ export default function Navbar() {
           }
         });
       },
-      { threshold: 0.6 }
+      {
+        threshold: 0.6,
+      },
     );
 
     sections.forEach((section) => {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
+      const element = document.getElementById(section.id);
+
+      if (element) {
+        observer.observe(element);
+      }
     });
 
     return () => observer.disconnect();
   }, []);
 
+  // Bloquer le scroll quand le menu est ouvert
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [open]);
+
+  // Fermer avec la touche Echap
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
-        <ul>
+    <>
+      {/* Bouton hamburger */}
+
+      <button
+        className="menu-button"
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+      >
+        {open ? "✕" : "☰"}
+      </button>
+
+      {/* Fond derrière le menu */}
+
+      {open && <div className="menu-overlay" onClick={() => setOpen(false)} />}
+
+      {/* Sidebar */}
+
+      <aside className={`sidebar ${open ? "open" : ""}`}>
+        <div className="sidebar-profile">
+          <img src="/photo.png" alt="Portrait de Niouma Diakhaby" />
+
+          <h2 className="sidebar-name">Niouma Diakhaby</h2>
+        </div>
+
+        <nav className="sidebar-nav">
           {sections.map((section) => (
-            <li key={section.id}>
-              <a
-                href={`#${section.id}`}
-                className={active === section.id ? "active" : ""}
-              >
-                {section.label}
-              </a>
-            </li>
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className={active === section.id ? "active" : ""}
+              onClick={() => setOpen(false)}
+            >
+              {section.label}
+            </a>
           ))}
-        </ul>
-      </div>
-    </nav>
+        </nav>
+      </aside>
+    </>
   );
 }

@@ -40,6 +40,11 @@ export default function Projects() {
           context="Projet académique"
           description="Conception d’une application web permettant de gérer des destinations, des souvenirs et des contenus dynamiques via une base de données. Ce projet m’a permis de travailler la structuration des données, la gestion des formulaires et l’affichage dynamique d’informations dans une interface pensée pour l’utilisateur."
           tech={["PHP", "JavaScript", "MySQL"]}
+          images={[
+            "/images/carnet-voyage1.png",
+            "/images/carnet-voyage2.png",
+            "/images/carnet-voyage3.png",
+          ]}
         />
 
         <ProjectCard

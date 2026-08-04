@@ -11,7 +11,9 @@
   padding: 2rem;
   text-align: center;
   box-shadow: 0 15px 30px rgba(165, 119, 86, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .certification-card:hover {
@@ -76,5 +78,36 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+/* ========================= */
+/* RESPONSIVE CERTIFICATIONS */
+/* ========================= */
+
+@media (max-width: 1100px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .certification-card {
+    padding: 1.5rem;
+  }
+
+  .certification-modal img {
+    max-width: 90%;
+    max-height: 75%;
+  }
+
+  .certification-close {
+    top: 20px;
+    right: 20px;
   }
 }

@@ -32,6 +32,18 @@ a {
   margin-left: 260px;
 }
 
+/* ========================= */
+/* RESPONSIVE MOBILE         */
+/* ========================= */
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 0;
+
+    padding-top: 90px;
+  }
+}
+
 @media (max-width: 640px) {
   .buttons-group {
     flex-direction: column;
@@ -41,6 +53,37 @@ a {
   .button-primary,
   .button-secondary {
     text-align: center;
+
     width: 100%;
+  }
+}
+
+/* ========================= */
+/* RESPONSIVE GLOBAL         */
+/* ========================= */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  section {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
   }
 }

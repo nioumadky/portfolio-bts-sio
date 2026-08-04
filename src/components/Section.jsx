@@ -9,7 +9,6 @@ export default function Section({ id, children }) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       viewport={{ once: true }}
-      style={{ maxWidth: "1100px" }}
     >
       <div className="section-card">{children}</div>
     </motion.section>

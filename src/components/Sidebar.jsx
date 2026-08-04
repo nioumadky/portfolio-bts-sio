@@ -14,6 +14,7 @@ const sections = [
 
 export default function Sidebar() {
   const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -24,37 +25,63 @@ export default function Sidebar() {
           }
         });
       },
-      { threshold: 0.6 }
+      {
+        threshold: 0.6,
+      },
     );
 
     sections.forEach((section) => {
       const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
+
+      if (el) {
+        observer.observe(el);
+      }
     });
 
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <aside className="sidebar">
-      {/* PROFIL */}
-      <div className="sidebar-profile">
-        <img src={photo} alt="Photo de profil" />
-        <h2 className="sidebar-name">Niouma DIAKHABY</h2>
-      </div>
+  // Bloque le scroll mobile
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "auto";
 
-      {/* NAVIGATION */}
-      <nav className="sidebar-nav">
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className={active === section.id ? "active" : ""}
-          >
-            {section.label}
-          </a>
-        ))}
-      </nav>
-    </aside>
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        className="menu-button"
+        onClick={() => setOpen(!open)}
+        aria-label="Menu"
+      >
+        {open ? "✕" : "☰"}
+      </button>
+
+      {open && <div className="menu-overlay" onClick={() => setOpen(false)} />}
+
+      <aside className={`sidebar ${open ? "open" : ""}`}>
+        <div className="sidebar-profile">
+          <img src={photo} alt="Photo de profil" />
+
+          <h2 className="sidebar-name">Niouma DIAKHABY</h2>
+        </div>
+
+        <nav className="sidebar-nav">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className={active === section.id ? "active" : ""}
+              onClick={() => setOpen(false)}
+            >
+              {section.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+    </>
   );
 }
