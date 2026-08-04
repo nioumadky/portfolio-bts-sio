@@ -49,3 +49,47 @@
   text-align: justify;
   line-height: 1.8;
 }
+
+/* ========================= */
+/* RESPONSIVE WATCH          */
+/* ========================= */
+
+@media (max-width: 1100px) {
+  .watch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .watch-card {
+    padding: 1.8rem;
+  }
+
+  .watch-text {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .watch-grid {
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .watch-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .watch-card h4 {
+    font-size: 1rem;
+  }
+
+  .watch-card p {
+    font-size: 0.85rem;
+  }
+
+  .watch-problem {
+    font-size: 1rem;
+  }
+}
